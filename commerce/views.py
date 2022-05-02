@@ -1,3 +1,15 @@
-from django.shortcuts import render
+from rest_framework import viewsets
+from commerce.serializer import CommerceSerilalizer
+from commerce.models import *
+from rest_framework.pagination import PageNumberPagination
 
-# Create your views here.
+class StandardResultsSetPagination(PageNumberPagination):
+    page_size = 10
+    page_size_query_param = 'page_size'
+    max_page_size = 100000
+
+class CommerceViewSet(viewsets.ModelViewSet):
+    """Exibindo todos os Comercios Sem Filtro"""
+    queryset = Commerce.objects.all().order_by('plano__order')
+    serializer_class = CommerceSerilalizer
+    pagination_class = StandardResultsSetPagination

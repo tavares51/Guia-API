@@ -19,7 +19,7 @@ class City(models.Model):
     cidade = models.CharField(max_length=201)
     estado = models.CharField(max_length=2, choices=STATE_CHOICES)
     
-    def __str__(self):
+    def __str__(self) -> str:
         return self.cidade
     
 class Address(models.Model):
@@ -32,7 +32,7 @@ class Address(models.Model):
     cidade = models.ForeignKey(City, on_delete=models.CASCADE)
     bairro = models.CharField(max_length=50, blank=True)
     
-    def __str__(self):
+    def __str__(self) -> str:
         return self.logradouro
     
 class Subscriber(models.Model):
@@ -43,6 +43,6 @@ class Subscriber(models.Model):
 
     endereco = models.ForeignKey(Address, related_name='subscribers', on_delete=models.CASCADE, blank=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.nomeAssinante + " " + self.sobreNomeAssinante
         

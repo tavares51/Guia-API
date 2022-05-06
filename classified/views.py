@@ -5,5 +5,6 @@ from classified.models import Classified
 # Create your views here.
 class ClassifiedViewSet(viewsets.ModelViewSet):
     """Exibindo todos os classificados"""
-    queryset = Classified.objects.all()
+    queryset = Classified.objects.all().order_by('data')
     serializer_class = ClassifiedSerilalizer
+    

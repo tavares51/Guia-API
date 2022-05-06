@@ -78,7 +78,8 @@ INSTALLED_APPS = [
     'ckeditor_uploader',
     'corsheaders',
     'commerce',
-
+    'guia_services',
+    'django_filters',
 ]
 
 MIDDLEWARE = [
@@ -118,18 +119,6 @@ WSGI_APPLICATION = 'guia.wsgi.application'
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
 
 DATABASES = {
-    #'default': {
-    #    'ENGINE': 'django.db.backends.sqlite3',
-    #    'NAME': BASE_DIR / 'db.sqlite3',
-    #}
-    #'default': {
-    #    'ENGINE': 'django.db.backends.postgresql',
-    #    'NAME': 'guia',
-    #    'USER': 'postgres',
-    #    'PASSWORD': '123456',
-    #    'HOST': 'localhost',
-    #    'PORT':'5432' 
-    #}
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'bd_dev',
@@ -220,6 +209,6 @@ CKEDITOR_CONFIGS = {
 }
 
 REST_FRAMEWORK = {
-    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.LimitOffsetPagination',
-    'PAGE_SIZE': 100
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 10
 }

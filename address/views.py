@@ -1,7 +1,9 @@
-from rest_framework import viewsets
+from rest_framework import viewsets, filters
 from address.serializer import AddressSerilalizer,SubscriberSerilalizer, CitySerilalizer, AddressSubscriberSerilalizer, SubscriberAddressSerilalizer
 from address.models import Address, Subscriber, City
 from rest_framework.pagination import PageNumberPagination
+from django_filters.rest_framework import DjangoFilterBackend
+
 
 class StandardResultsSetPagination(PageNumberPagination):
     page_size = 10
@@ -31,9 +33,14 @@ class AddressSubscriberViewSet(viewsets.ModelViewSet):
     queryset = Address.objects.all()
     serializer_class = AddressSubscriberSerilalizer
     pagination_class = StandardResultsSetPagination
+    filter_backends = [DjangoFilterBackend, filters.OrderingFilter, filters.SearchFilter]
+    search_fields = ['logradouro']
+
 
 class SubscriberAddressViewSet(viewsets.ModelViewSet):
     """Exibindo todos os Assinantes com Endereço"""
     queryset = Subscriber.objects.all()
     serializer_class = SubscriberAddressSerilalizer
     pagination_class = StandardResultsSetPagination
+    filter_backends = [DjangoFilterBackend, filters.OrderingFilter, filters.SearchFilter]
+    search_fields = ['nomeAssinante']

@@ -19,6 +19,7 @@ from post.views import PostViewSet
 from classified.views import ClassifiedViewSet
 from address.views import AddressViewSet, SubscriberViewSet, CityViewSet, AddressSubscriberViewSet, SubscriberAddressViewSet
 from commerce.views import CommerceViewSet
+from guia_services.views import SurnameViewSet, BussViewSet, TemperatureViewSet
 from rest_framework import routers
 from django.conf import settings
 from django.conf.urls.static import static
@@ -34,6 +35,9 @@ router.register('city', CityViewSet, basename='City')
 router.register('commerce', CommerceViewSet, basename='Commerce')
 router.register('address_subscriber', AddressSubscriberViewSet, basename='Address_Subscriber')
 router.register('subscriber_address', SubscriberAddressViewSet, basename='Subscriber_Address')
+router.register('temperature', TemperatureViewSet, basename='Temperature')
+router.register('surneme', SurnameViewSet, basename='Surneme')
+router.register('buss', BussViewSet, basename='Buss')
 
 
 urlpatterns = [

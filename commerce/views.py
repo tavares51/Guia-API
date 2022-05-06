@@ -1,7 +1,9 @@
-from rest_framework import viewsets
+from rest_framework import viewsets, filters
 from commerce.serializer import CommerceSerilalizer
 from commerce.models import *
 from rest_framework.pagination import PageNumberPagination
+from django_filters.rest_framework import DjangoFilterBackend
+
 
 class StandardResultsSetPagination(PageNumberPagination):
     page_size = 10
@@ -13,3 +15,5 @@ class CommerceViewSet(viewsets.ModelViewSet):
     queryset = Commerce.objects.all().order_by('plano__order')
     serializer_class = CommerceSerilalizer
     pagination_class = StandardResultsSetPagination
+    filter_backends = [DjangoFilterBackend, filters.OrderingFilter, filters.SearchFilter]
+    search_fields = ['razaoSocial']

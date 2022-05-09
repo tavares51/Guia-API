@@ -15,5 +15,6 @@ class CommerceViewSet(viewsets.ModelViewSet):
     queryset = Commerce.objects.all().order_by('plano__order')
     serializer_class = CommerceSerilalizer
     pagination_class = StandardResultsSetPagination
-    filter_backends = [DjangoFilterBackend, filters.OrderingFilter, filters.SearchFilter]
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter]
     search_fields = ['razaoSocial']
+    filterset_fields = ['tipoComercio']

@@ -81,6 +81,7 @@ INSTALLED_APPS = [
     'guia_services',
     'django_filters',
     'storages',
+    'advertising',
 ]
 
 MIDDLEWARE = [

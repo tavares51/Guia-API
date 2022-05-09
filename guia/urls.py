@@ -20,6 +20,7 @@ from classified.views import ClassifiedViewSet
 from address.views import AddressViewSet, SubscriberViewSet, CityViewSet, AddressSubscriberViewSet, SubscriberAddressViewSet
 from commerce.views import CommerceViewSet
 from guia_services.views import SurnameViewSet, BussViewSet, TemperatureViewSet
+from advertising.views import AdvertisingViewSet
 from rest_framework import routers
 from django.conf import settings
 from django.conf.urls.static import static
@@ -38,6 +39,7 @@ router.register('subscriber_address', SubscriberAddressViewSet, basename='Subscr
 router.register('temperature', TemperatureViewSet, basename='Temperature')
 router.register('surneme', SurnameViewSet, basename='Surneme')
 router.register('buss', BussViewSet, basename='Buss')
+router.register('advertising', AdvertisingViewSet, basename='Advertising')
 
 
 urlpatterns = [
@@ -45,4 +47,3 @@ urlpatterns = [
     path('', include(router.urls)),
     path('ckeditor/', include('ckeditor_uploader.urls'))
 ]
-#urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

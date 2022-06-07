@@ -28,6 +28,8 @@ DEBUG = True
 ALLOWED_HOSTS = ['127.0.0.1', 'Guiadev-env.eba-htupzwcq.us-east-1.elasticbeanstalk.com']
 
 CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "https://gp-next.herokuapp.com",
     "http://localhost:8080",
     "http://127.0.0.1",
     "http://Guiadev-env.eba-htupzwcq.us-east-1.elasticbeanstalk.com",
@@ -35,6 +37,7 @@ CORS_ALLOWED_ORIGINS = [
 
 CORS_ORIGIN_WHITELIST = (
     'http://localhost:3000',  # for localhost (REACT Default)
+    "https://gp-next.herokuapp.com",
     'http://192.168.10.45:3000', # for network
     "http://Guiadev-env.eba-htupzwcq.us-east-1.elasticbeanstalk.com",
     )

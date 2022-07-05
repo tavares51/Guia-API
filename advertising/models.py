@@ -7,6 +7,7 @@ from datetime import datetime
 class Tipo(models.TextChoices):
      BANNER = 'BANNER', _('Banner')
      NORMAL = 'NORMAL', _('Normal')
+     HEADER = 'HEADER', _('Header')
 
 class Advertising(models.Model):
      empresa = models.CharField(null=True, blank=True, max_length=200)

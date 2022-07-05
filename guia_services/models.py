@@ -9,6 +9,10 @@ class ChoiceDay(models.TextChoices):
     FIM_SEMANA = 'FIM_SEMANA', _('Fim de Semana')
     NA = 'NA', _('Na')
 
+class ChoiceRange(models.TextChoices):
+    MINICIPAL = 'MINICIPAL', _('Municipal')
+    INTMUNICIPAL = 'INTMUNICIPAL', _('Inter-Municipal')
+
 class Surname(models.Model):
     apelido = models.CharField(max_length=50, blank=True)
     contato = models.CharField(max_length=15, blank=True)
@@ -23,6 +27,7 @@ class Buss(models.Model):
     destino = models.CharField(max_length=60, blank=True, null=True)
     saida = models.CharField(max_length=60, blank=True, null=True)
     diaSemana = models.TextField(choices=ChoiceDay.choices,max_length=20, default='NA')
+    alcance = models.TextField(choices=ChoiceRange.choices,max_length=30, default='NA')
 
     def __str__(self) -> str:
         return self.linha

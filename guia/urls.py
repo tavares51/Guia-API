@@ -13,13 +13,14 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+#from django.urls import reverse
 from django.contrib import admin
-from django.urls import path, include, re_path
+from django.urls import path, include, re_path, reverse
 from post.views import PostViewSet
 from classified.views import ClassifiedViewSet
-from address.views import AddressViewSet, SubscriberViewSet, CityViewSet, AddressSubscriberViewSet, SubscriberAddressViewSet
-from commerce.views import CommerceViewSet
-from guia_services.views import SurnameViewSet, BussViewSet, TemperatureViewSet
+from address.views import *
+from commerce.views import *
+from guia_services.views import SurnameViewSet, BussViewSet, weather
 from advertising.views import AdvertisingViewSet
 from rest_framework import routers
 from django.conf import settings
@@ -34,9 +35,11 @@ router.register('address', AddressViewSet, basename='Address')
 router.register('subscriber', SubscriberViewSet, basename='Subscriber')
 router.register('city', CityViewSet, basename='City')
 router.register('commerce', CommerceViewSet, basename='Commerce')
+router.register('commerce_alf', CommerceAlphabeticalViewSet, basename='Commerce_Alf')
+router.register('address_subscriber_alf', AddressSubscriberAlphabeticalViewSet, basename='Address_Subscriber_Alf')
+router.register('subscriber_address_alf', SubscriberAddressAlphabeticalViewSet, basename='Subscriber_Address_Alf')
 router.register('address_subscriber', AddressSubscriberViewSet, basename='Address_Subscriber')
 router.register('subscriber_address', SubscriberAddressViewSet, basename='Subscriber_Address')
-router.register('temperature', TemperatureViewSet, basename='Temperature')
 router.register('surneme', SurnameViewSet, basename='Surneme')
 router.register('buss', BussViewSet, basename='Buss')
 router.register('advertising', AdvertisingViewSet, basename='Advertising')
@@ -45,5 +48,6 @@ router.register('advertising', AdvertisingViewSet, basename='Advertising')
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include(router.urls)),
-    path('ckeditor/', include('ckeditor_uploader.urls'))
+    path('ckeditor/', include('ckeditor_uploader.urls')),
+    path('weather/', weather)
 ]

@@ -18,3 +18,12 @@ class CommerceViewSet(viewsets.ModelViewSet):
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]
     search_fields = ['razaoSocial']
     filterset_fields = ['tipoComercio']
+
+class CommerceAlphabeticalViewSet(viewsets.ModelViewSet):
+    """Exibindo todos os Comercios Sem Filtro"""
+    queryset = Commerce.objects.all().order_by('plano__order')
+    serializer_class = CommerceSerilalizer
+    pagination_class = StandardResultsSetPagination
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter]
+    search_fields = ['^razaoSocial']
+    filterset_fields = ['tipoComercio']

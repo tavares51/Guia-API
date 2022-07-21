@@ -11,7 +11,7 @@ class TipoPost(models.TextChoices):
     DESTAQUE = 'DESTAQUE', _('Destaque')
     TURISMO = 'TURISMO', _('Turismo')
     SOCIAL = 'SOCIAL', _('Festa e Eventos')
-    CLASSIFICADO = 'CLASSIFICADO', _('Classificado')
+    GATRONOMIA = 'GATRONOMIA', _('Gastronomia')
 
 class Post(models.Model):
     titulo = models.CharField(max_length=200)

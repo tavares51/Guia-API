@@ -21,7 +21,6 @@ class Surname(models.Model):
         return self.apelido
 
 class Buss(models.Model):
-    linha = models.CharField(max_length=60, blank=True, null=True)
     horario = models.DateTimeField(default=datetime.now, blank=True)
     viacao = models.CharField(max_length=60, blank=True, null=True)
     destino = models.CharField(max_length=60, blank=True, null=True)

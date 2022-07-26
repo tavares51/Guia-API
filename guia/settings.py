@@ -23,7 +23,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = 'django-insecure-7a^#k1foa=rh3$1t*z6e1hd!%4u*@grff5l9glrm6(rdafdr+i'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['127.0.0.1', "http://localhost:5500","http://localhost:3000", "https://gp-next.herokuapp.com", 'Guiadev-env.eba-htupzwcq.us-east-1.elasticbeanstalk.com', 'http://192.168.10.45:3000']
 CORS_ORIGIN_ALLOW_ALL = True   
@@ -89,6 +89,7 @@ INSTALLED_APPS = [
     'django_filters',
     'storages',
     'advertising',
+    'contact',
 ]
 
 MIDDLEWARE = [

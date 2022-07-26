@@ -11,9 +11,9 @@ class Surnames(admin.ModelAdmin):
 admin.site.register(Surname, Surnames)
 
 class Buss_s(admin.ModelAdmin):
-     list_display = ('id','linha','horario', 'viacao', 'destino', 'saida', 'diaSemana', 'alcance')
-     list_display_links = ('id', 'linha')
-     search_fields = ('linha','viacao', 'saida','destino','alcance')
+     list_display = ('id','horario', 'viacao', 'destino', 'saida', 'diaSemana', 'alcance')
+     list_display_links = ('id','destino')
+     search_fields = ('viacao', 'saida','destino','alcance')
      list_per_page = 20
 
 admin.site.register(Buss, Buss_s)

@@ -20,7 +20,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-7a^#k1foa=rh3$1t*z6e1hd!%4u*@grff5l9glrm6(rdafdr+i'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dev-only-insecure-key')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
@@ -131,11 +131,11 @@ WSGI_APPLICATION = 'guia.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'bd_dev',
-        'USER': 'dev',
-        'PASSWORD': '123456789#ABC',
-        'HOST': 'bancodev.coqrllfvv4av.us-east-1.rds.amazonaws.com',
-        'PORT':'5432'
+        'NAME': os.environ.get('DB_NAME', 'bd_dev'),
+        'USER': os.environ.get('DB_USER', 'postgres'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
+        'HOST': os.environ.get('DB_HOST', 'localhost'),
+        'PORT': os.environ.get('DB_PORT', '5432'),
     }
 }
 
@@ -223,9 +223,9 @@ CKEDITOR_CONFIGS = {
 #    'PAGE_SIZE': 10
 #}
 
-AWS_ACCESS_KEY_ID = 'AKIA2ZC2XESK2RRIJQ63'
-AWS_SECRET_ACCESS_KEY = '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'
-AWS_STORAGE_BUCKET_NAME = 'guia-static'
+AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID', '')
+AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY', '')
+AWS_STORAGE_BUCKET_NAME = os.environ.get('AWS_STORAGE_BUCKET_NAME', 'guia-static')
 AWS_S3_CUSTOM_DOMAIN = '%s.s3.amazonaws.com' % AWS_STORAGE_BUCKET_NAME
 AWS_S3_OBJECT_PARAMETERS = {
     'CacheControl': 'max-age=86400',
